@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarefa 2 - Associação</title>
+</head>
+<body>
+  <h1>Teste JavaScript</h1>
+
+  <script>
+    class Departamento {
+      #nome;
+
+      constructor(nome) {
+        this.#nome = nome;
+      }
+
+      get nome() {
+        return this.#nome;
+      }
+    }
+
+    class Empresa {
+      #nome;
+      #departamentos;
+
+      constructor(nome) {
+        this.#nome = nome;
+        this.#departamentos = [];
+      }
+
+      get nome() {
+        return this.#nome;
+      }
+
+      adicionarDepartamento(departamento) {
+        this.#departamentos.push(departamento);
+      }
+
+      listarDepartamentos() {
+        console.log(`Empresa: ${this.#nome}`);
+        console.log("Departamentos:");
+
+        this.#departamentos.forEach((departamento, index) => {
+          console.log(`${index + 1}. ${departamento.nome}`);
+        });
+      }
+    }
+
+    const dep1 = new Departamento("TI");
+    const dep2 = new Departamento("RH");
+    const dep3 = new Departamento("Finanças");
+
+    const empresa = new Empresa("IFMG");
+
+    empresa.adicionarDepartamento(dep1);
+    empresa.adicionarDepartamento(dep2);
+    empresa.adicionarDepartamento(dep3);
+
+    empresa.listarDepartamentos();
+  </script>
+</body>
+</html>
